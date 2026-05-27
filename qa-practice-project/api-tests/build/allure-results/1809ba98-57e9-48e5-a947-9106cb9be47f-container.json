@@ -1,0 +1,1 @@
+{"uuid":"1809ba98-57e9-48e5-a947-9106cb9be47f","name":"createBookingReturnsAssignedId()","children":["a95b5079-8f3c-4373-b2f8-767615e40cfc"],"befores":[{"name":"setUp","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1779841119651,"stop":1779841119651}],"afters":[],"start":1779841119650,"stop":1779841119715}

@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.practice.qa.api.tests.BookingLifecycleTest" tests="4" skipped="0" failures="1" errors="0" timestamp="2026-05-27T00:18:37.778Z" hostname="CONWS101317" time="1.936">
+  <properties/>
+  <testcase name="deleteBookingReturnsNotFoundOnSubsequentGet()" classname="com.practice.qa.api.tests.BookingLifecycleTest" time="1.458"/>
+  <testcase name="deleteBookingWithoutTokenIsRejected()" classname="com.practice.qa.api.tests.BookingLifecycleTest" time="0.16">
+    <failure message="org.assertj.core.error.AssertJMultipleFailuresError: &#10;Multiple Failures (1 failure)&#10;-- failure 1 --&#10;[DELETE without token should return 403 Forbidden] &#10;expected: 201&#10; but was: 403&#10;at BookingLifecycleTest.deleteBookingWithoutTokenIsRejected(BookingLifecycleTest.java:127)" type="org.assertj.core.error.AssertJMultipleFailuresError">org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (1 failure)
+-- failure 1 --
+[DELETE without token should return 403 Forbidden] 
+expected: 201
+ but was: 403
+at BookingLifecycleTest.deleteBookingWithoutTokenIsRejected(BookingLifecycleTest.java:127)
+	at java.base@21.0.7/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base@21.0.7/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at app//com.practice.qa.api.tests.BookingLifecycleTest.deleteBookingWithoutTokenIsRejected(BookingLifecycleTest.java:128)
+	at java.base@21.0.7/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.7/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.7/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="getBookingReturnsSavedDetails()" classname="com.practice.qa.api.tests.BookingLifecycleTest" time="0.221"/>
+  <testcase name="createBookingReturnsAssignedId()" classname="com.practice.qa.api.tests.BookingLifecycleTest" time="0.063"/>
+  <system-out><![CDATA[Request method:	POST
+Request URI:	https://restful-booker.herokuapp.com/auth
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=*/*
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "username": "admin",
+    "password": "password123"
+}
+HTTP/1.1 200 OK
+Content-Length: 27
+Content-Type: application/json; charset=utf-8
+Date: Wed, 27 May 2026 00:18:38 GMT
+Etag: W/"1b-eNspOXOeLOhZSGoIIHLzEVtvLc8"
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=czemfSwd2bel8Azo8LZQBqAelX6Xj0MxY%2Bnhp0WF3GA%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1779841118"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=czemfSwd2bel8Azo8LZQBqAelX6Xj0MxY%2Bnhp0WF3GA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1779841118"
+Server: Heroku
+Via: 1.1 heroku-router
+X-Powered-By: Express
+
+{
+    "token": "93bf8022990b165"
+}
+Request method:	POST
+Request URI:	https://restful-booker.herokuapp.com/booking
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "firstname": "John",
+    "lastname": "Doe",
+    "totalprice": 99,
+    "depositpaid": true,
+    "bookingdates": {
+        "checkin": "2025-11-01",
+        "checkout": "2025-11-03"
+    },
+    "additionalneeds": "None"
+}
+HTTP/1.1 200 OK
+Content-Length: 190
+Content-Type: application/json; charset=utf-8
+Date: Wed, 27 May 2026 00:18:38 GMT
+Etag: W/"be-v92/eE0Ed3+qRLcYSi6ucNTjQPI"
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=czemfSwd2bel8Azo8LZQBqAelX6Xj0MxY%2Bnhp0WF3GA%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1779841118"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=czemfSwd2bel8Azo8LZQBqAelX6Xj0MxY%2Bnhp0WF3GA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1779841118"
+Server: Heroku
+Via: 1.1 heroku-router
+X-Powered-By: Express
+
+{
+    "bookingid": 4077,
+    "booking": {
+        "firstname": "John",
+        "lastname": "Doe",
+        "totalprice": 99,
+        "depositpaid": true,
+        "bookingdates": {
+            "checkin": "2025-11-01",
+            "checkout": "2025-11-03"
+        },
+        "additionalneeds": "None"
+    }
+}
+Request method:	DELETE
+Request URI:	https://restful-booker.herokuapp.com/booking/4077
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=*/*
+Cookies:		token=93bf8022990b165
+Multiparts:		<none>
+Body:			<none>
+HTTP/1.1 201 Created
+Content-Length: 7
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 27 May 2026 00:18:38 GMT
+Etag: W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=czemfSwd2bel8Azo8LZQBqAelX6Xj0MxY%2Bnhp0WF3GA%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1779841118"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=czemfSwd2bel8Azo8LZQBqAelX6Xj0MxY%2Bnhp0WF3GA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1779841118"
+Server: Heroku
+Via: 1.1 heroku-router
+X-Powered-By: Express
+
+Created
+Request method:	GET
+Request URI:	https://restful-booker.herokuapp.com/booking/4077
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+HTTP/1.1 404 Not Found
+Content-Length: 9
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 27 May 2026 00:18:39 GMT
+Etag: W/"9-0gXL1ngzMqISxa6S1zx3F4wtLyg"
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1779841119"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1779841119"
+Server: Heroku
+Via: 1.1 heroku-router
+X-Powered-By: Express
+
+Not Found
+Request method:	POST
+Request URI:	https://restful-booker.herokuapp.com/booking
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "firstname": "Jane",
+    "lastname": "Doe",
+    "totalprice": 50,
+    "depositpaid": false,
+    "bookingdates": {
+        "checkin": "2025-12-01",
+        "checkout": "2025-12-03"
+    },
+    "additionalneeds": "None"
+}
+HTTP/1.1 200 OK
+Content-Length: 191
+Content-Type: application/json; charset=utf-8
+Date: Wed, 27 May 2026 00:18:39 GMT
+Etag: W/"bf-5fjTqa9Bz0H+OjBJf/Yoh3UkjYQ"
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1779841119"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1779841119"
+Server: Heroku
+Via: 1.1 heroku-router
+X-Powered-By: Express
+
+{
+    "bookingid": 4085,
+    "booking": {
+        "firstname": "Jane",
+        "lastname": "Doe",
+        "totalprice": 50,
+        "depositpaid": false,
+        "bookingdates": {
+            "checkin": "2025-12-01",
+            "checkout": "2025-12-03"
+        },
+        "additionalneeds": "None"
+    }
+}
+Request method:	DELETE
+Request URI:	https://restful-booker.herokuapp.com/booking/4085
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=*/*
+Cookies:		token=
+Multiparts:		<none>
+Body:			<none>
+HTTP/1.1 403 Forbidden
+Content-Length: 9
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 27 May 2026 00:18:39 GMT
+Etag: W/"9-PatfYBLj4Um1qTm5zrukoLhNyPU"
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1779841119"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1779841119"
+Server: Heroku
+Via: 1.1 heroku-router
+X-Powered-By: Express
+
+Forbidden
+Request method:	POST
+Request URI:	https://restful-booker.herokuapp.com/booking
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "firstname": "Sara",
+    "lastname": "Connor",
+    "totalprice": 200,
+    "depositpaid": false,
+    "bookingdates": {
+        "checkin": "2025-10-10",
+        "checkout": "2025-10-14"
+    },
+    "additionalneeds": "Late checkout"
+}
+HTTP/1.1 200 OK
+Content-Length: 204
+Content-Type: application/json; charset=utf-8
+Date: Wed, 27 May 2026 00:18:39 GMT
+Etag: W/"cc-pbqGiwvkf4uhwFjSa/VzHCxQWIo"
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1779841119"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1779841119"
+Server: Heroku
+Via: 1.1 heroku-router
+X-Powered-By: Express
+
+{
+    "bookingid": 4087,
+    "booking": {
+        "firstname": "Sara",
+        "lastname": "Connor",
+        "totalprice": 200,
+        "depositpaid": false,
+        "bookingdates": {
+            "checkin": "2025-10-10",
+            "checkout": "2025-10-14"
+        },
+        "additionalneeds": "Late checkout"
+    }
+}
+Request method:	GET
+Request URI:	https://restful-booker.herokuapp.com/booking/4087
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:			<none>
+HTTP/1.1 200 OK
+Content-Length: 175
+Content-Type: application/json; charset=utf-8
+Date: Wed, 27 May 2026 00:18:39 GMT
+Etag: W/"af-hm+kSw/3GIDoYe3wlnD/1/gh98I"
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1779841119"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1779841119"
+Server: Heroku
+Via: 1.1 heroku-router
+X-Powered-By: Express
+
+{
+    "firstname": "Sara",
+    "lastname": "Connor",
+    "totalprice": 200,
+    "depositpaid": false,
+    "bookingdates": {
+        "checkin": "2025-10-10",
+        "checkout": "2025-10-14"
+    },
+    "additionalneeds": "Late checkout"
+}
+Request method:	POST
+Request URI:	https://restful-booker.herokuapp.com/booking
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json
+				Content-Type=application/json
+Cookies:		<none>
+Multiparts:		<none>
+Body:
+{
+    "firstname": "James",
+    "lastname": "Brown",
+    "totalprice": 150,
+    "depositpaid": true,
+    "bookingdates": {
+        "checkin": "2025-09-01",
+        "checkout": "2025-09-05"
+    },
+    "additionalneeds": "Breakfast"
+}
+HTTP/1.1 200 OK
+Content-Length: 199
+Content-Type: application/json; charset=utf-8
+Date: Wed, 27 May 2026 00:18:39 GMT
+Etag: W/"c7-lgMKSAMTw6uHwm1PAzCcp1N9vJY"
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1779841119"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=Cbd%2BZG6%2BEhED7zfQsAVFZLCbjNwF%2FQIrt5Tp8xjRwJM%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1779841119"
+Server: Heroku
+Via: 1.1 heroku-router
+X-Powered-By: Express
+
+{
+    "bookingid": 4094,
+    "booking": {
+        "firstname": "James",
+        "lastname": "Brown",
+        "totalprice": 150,
+        "depositpaid": true,
+        "bookingdates": {
+            "checkin": "2025-09-01",
+            "checkout": "2025-09-05"
+        },
+        "additionalneeds": "Breakfast"
+    }
+}
+]]></system-out>
+  <system-err><![CDATA[[Test worker] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter firstname
+[Test worker] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter lastname
+[Test worker] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter firstname
+[Test worker] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter lastname
+[Test worker] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter firstname
+[Test worker] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter lastname
+[Test worker] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter firstname
+[Test worker] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter lastname
+]]></system-err>
+</testsuite>

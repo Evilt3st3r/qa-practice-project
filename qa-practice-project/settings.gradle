@@ -1,0 +1,4 @@
+rootProject.name = 'qa-practice-project'
+
+include 'api-tests'
+include 'ui-tests'

@@ -1,0 +1,29 @@
+allprojects {
+    group = 'com.practice.qa'
+    version = '1.0.0'
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+        testImplementation 'org.assertj:assertj-core:3.25.3'
+        testImplementation 'io.qameta.allure:allure-junit5:2.27.0'
+        testImplementation 'org.slf4j:slf4j-simple:2.0.12'
+    }
+
+    test {
+        useJUnitPlatform()
+        systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
+    }
+}
